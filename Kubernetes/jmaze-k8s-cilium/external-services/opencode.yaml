@@ -1,0 +1,50 @@
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: opencode
+  namespace: external-services
+spec:
+  hostnames:
+    - opencode.local.julianmaze.com
+  parentRefs:
+    - name: default-gateway
+      namespace: gateway
+      sectionName: local-subdomain # name of the gateway listener
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: opencode
+          port: 49374
+          kind: Service
+---
+kind: Service
+apiVersion: v1
+metadata:
+  name: opencode
+  namespace: external-services
+spec:
+  ports:
+    - name: http
+      port: 49374
+      targetPort: 49374
+---
+apiVersion: discovery.k8s.io/v1
+kind: EndpointSlice
+metadata:
+  name: opencode
+  namespace: external-services
+  labels:
+    kubernetes.io/service-name: opencode
+addressType: IPv4
+endpoints:
+  - addresses:
+      - 10.50.70.18
+    conditions:
+      ready: true
+ports:
+  - name: http
+    port: 49374
