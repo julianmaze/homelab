@@ -39,5 +39,15 @@ terraform.rc
 # Terraform lock file
 
 .env
-sbi/
+
+# SBI: ignore generated data, but track its source and uv setup
+sbi/*
+!sbi/.gitignore
+!sbi/.python-version
+!sbi/README.md
+!sbi/main.py
+!sbi/pyproject.toml
+!sbi/tickers.txt
+!sbi/uv.lock
+
 .vscode/
