@@ -14,6 +14,10 @@ Includes Kubernetes manifests for namespaces, deployments, services, and gateway
 
 Utility scripts for automating tasks such as infrastructure setup, backups, and monitoring.
 
+## SBI
+
+Python utility for collecting financial data with yfinance. See [sbi/README.md](sbi/README.md) for uv setup and usage.
+
 ## Terraform
 
 Terraform configurations for provisioning and managing cloud or on-premise infrastructure for the homelab.
