@@ -35,8 +35,8 @@ spec:
   replicas: 1
   resources:
     requests:
-      cpu: 600m
-      memory: 400Mi
+      cpu: 800m
+      memory: 2560Mi
     limits:
       cpu: 1500m
   ruleNamespaceSelector: {}
