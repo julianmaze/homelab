@@ -19,9 +19,7 @@ spec:
           image: favonia/cloudflare-ddns:latest # https://github.com/favonia/cloudflare-ddns
           env:
             - name: DOMAINS
-              value: surfcam.julianmaze.com,home.julianmaze.com,scrypted-home.julianmaze.com,julianmaze.link,overseerr.jmaz.tv
-            - name: PROXIED
-              value: "true"
+              value: julianmaze.link
             - name: IP6_PROVIDER
               value: none
           envFrom:
