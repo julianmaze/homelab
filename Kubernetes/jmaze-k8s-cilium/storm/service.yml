@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: storm
+spec:
+  type: ClusterIP
+  publishNotReadyAddresses: false
+  ports:
+    - name: main
+      port: 8080
+      protocol: TCP
+      targetPort: 8080
+  selector:
+    pod.name: main
+    app.kubernetes.io/name: storm
+    app.kubernetes.io/instance: storm

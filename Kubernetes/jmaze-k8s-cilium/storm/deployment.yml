@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: storm
+  labels:
+    app: storm
+    app.kubernetes.io/instance: storm
+    app.kubernetes.io/name: storm
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: storm
+      app.kubernetes.io/name: storm
+      app.kubernetes.io/instance: storm
+      pod.name: main
+  template:
+    metadata:
+      labels:
+        app: storm
+        app.kubernetes.io/name: storm
+        app.kubernetes.io/instance: storm
+        pod.name: main
+    spec:
+      restartPolicy: Always
+      dnsPolicy: ClusterFirst
+      securityContext:
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+      nodeSelector:
+        kubernetes.io/hostname: k3s-cilium-3
+      containers:
+        - name: storm
+          image: ghcr.io/julianmaze/storm:v0.0.1
+          imagePullPolicy: Always
+          securityContext:
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+          ports:
+            - name: main
+              containerPort: 8080
+              protocol: TCP
+          volumeMounts:
+            - name: data
+              mountPath: /data
+              readOnly: false
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: storm

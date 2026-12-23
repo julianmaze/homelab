@@ -1,0 +1,22 @@
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: storm
+spec:
+  hostnames:
+    - storm.local.julianmaze.com
+    - jeep.local.julianmaze.com
+  parentRefs:
+    - name: default-gateway
+      namespace: gateway
+      sectionName: local-subdomain # name of the gateway listener
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: storm
+          port: 8080
+          kind: Service

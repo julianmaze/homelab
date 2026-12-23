@@ -111,6 +111,7 @@ spec:
                   - kube-system
                   - observability
                   - external-services
+                  - storm
     # home assistant public
     - protocol: HTTPS
       port: 443
