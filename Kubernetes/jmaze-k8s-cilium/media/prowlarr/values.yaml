@@ -13,6 +13,12 @@ metrics:
 workload:
   main:
     podSpec:
+      containers:
+        main:
+          env:
+            PROWLARR__AUTH__METHOD: Forms
+            PROWLARR__AUTH__REQUIRED: DisabledForLocalAddresses
+            PROWLARR__SERVER__TRUSTEDNETWORKS: 10.0.0.0/8
       dnsPolicy: "None"
       dnsConfig:
         nameservers:

@@ -51,3 +51,5 @@ sbi/*
 !sbi/uv.lock
 
 .vscode/
+
+.opencode/

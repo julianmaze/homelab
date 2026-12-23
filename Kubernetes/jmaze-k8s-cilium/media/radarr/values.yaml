@@ -29,6 +29,10 @@ workload:
         podAffinity:
       containers:
         main:
+          env:
+            RADARR__AUTH__METHOD: Forms
+            RADARR__AUTH__REQUIRED: DisabledForLocalAddresses
+            RADARR__SERVER__TRUSTEDNETWORKS: 10.0.0.0/8
           resources:
             requests:
               cpu: 1000m
